@@ -1,0 +1,3 @@
+# Secret scanning: `gitleaks git . --config .gitleaks.toml`. The default rules, with no exceptions.
+[extend]
+useDefault = true

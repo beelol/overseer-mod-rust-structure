@@ -1,0 +1,43 @@
+# Licence and secret checks. Run by hand only (Actions never start on their own; the same checks
+# run locally, see README.md). Actions are pinned to commit SHAs; tools to exact versions.
+name: ci
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  licences:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # The shared licence check (github.com/beelol/license-check): reuse lint and the coverage
+      # report. scripts/release/licenses runs the same commit.
+      - uses: beelol/license-check@8a868f0d36b984651ab06de949770aa3d1091a33 # v1.0.0
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks (pinned, checksum verified)
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tgz" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Secrets in the files and in every commit (gitleaks)
+        run: |
+          set -euo pipefail
+          gitleaks dir . --no-banner --redact --config .gitleaks.toml
+          gitleaks git . --no-banner --redact --config .gitleaks.toml

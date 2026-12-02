@@ -1,0 +1,13 @@
+schema_version = 3
+id = "rust-structure"
+name = "Rust structure"
+version = "1.0.0"
+summary = "Agents write Rust as small separate crates, with meaningful file names, shared code reused and tests in their own files."
+
+[defaults]
+applies = ["agents"]
+
+[[hooks.turn]]
+action = "add_text"
+target = "system"
+file = "rules.md"

@@ -1,0 +1,6 @@
+# Reviewed exceptions for the personal-data scan run before each release (leak-scan).
+# Format: <rule|*> <path-glob> [match-regex]  # reason (required)
+
+private-term LICENSE-MIT  # the copyright holder's name, the project's own licence line
+private-term LICENSES/MIT.txt  # the same licence text, as REUSE keeps it
+private-term REUSE.toml  # the copyright holder's name in the REUSE annotation and package supplier
