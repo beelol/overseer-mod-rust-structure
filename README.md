@@ -1,12 +1,12 @@
 # Rust structure, an Overseer mod
 
-Agents write Rust as small crates that can each be shipped alone, with files named for what they do, shared code reused instead of copied, and tests in their own files.
+Agents write Rust as small crates that can each be shipped alone, with files named for what they do, functions that read as plain steps, shared code reused instead of copied, and tests kept with their feature.
 
 It is a text mod: [rules.md](rules.md) holds every rule with its reason, and Overseer adds it to the system instructions of agents' turns. It runs no program and changes no setting. The rules apply only when an agent works on Rust, and a repository's own documented layout comes first.
 
 ## Install
 
-In Overseer's Mods list, turn on **Rust structure**, or install `github.com/beelol/overseer-mod-rust-structure@v1.0.0`. Once on, it applies to every agent's turns.
+In Overseer's Mods list, turn on **Rust structure**, or install `github.com/beelol/overseer-mod-rust-structure@v1.1.0`. Once on, it applies to every agent's turns.
 
 ## The layout it asks for
 

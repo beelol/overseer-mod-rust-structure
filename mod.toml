@@ -1,8 +1,8 @@
 schema_version = 3
 id = "rust-structure"
 name = "Rust structure"
-version = "1.0.0"
-summary = "Agents write Rust as small separate crates, with meaningful file names, shared code reused and tests in their own files."
+version = "1.1.0"
+summary = "Agents write Rust as small separate crates, with meaningful file names, readable functions, shared code reused and tests kept with their feature."
 
 [defaults]
 applies = ["agents"]
